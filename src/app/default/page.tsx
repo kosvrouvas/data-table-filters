@@ -4,8 +4,8 @@ import { cookies } from "next/headers";
 import * as React from "react";
 import { Client } from "./client";
 import { columns } from "./columns";
-import { filterFields } from "./constants";
-import { data } from "./data";
+import { getFilterFields } from "./constants";
+import { getData } from "./data";
 import { Skeleton } from "./skeleton";
 
 /**
@@ -19,6 +19,11 @@ export default async function Page() {
   const cookieStore = await cookies();
   const adapterType =
     (cookieStore.get(ADAPTER_COOKIE_NAME)?.value as AdapterType) || "nuqs";
+
+  const [filterFields, data] = await Promise.all([
+    getFilterFields(),
+    getData(),
+  ]);
 
   return (
     <React.Suspense fallback={<Skeleton />}>
